@@ -222,13 +222,16 @@ input[type=range]{width:100%;accent-color:var(--t);height:32px;margin:6px 0}
  .top .wa span{display:none}
 }
 @media (max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}}
+.homebtn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.homebtn:hover{border-color:var(--t)}
+@media (max-width:460px){.bn{display:none}}
 </style>
 <script src="config.js"></script>
 <script src="track.js" defer></script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html"><i>L</i>Levi Yudharaj</a>
+  <div style="display:flex;align-items:center;gap:10px"><a class="homebtn" href="index.html" aria-label="Back to home page">← Home</a><a class="brand" href="index.html"><i>L</i><span class="bn">Levi Yudharaj</span></a></div>
   <a class="wa" id="topwa" href="https://wa.me/60126914920" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg><span>WhatsApp me</span></a>
 </header>
 
@@ -532,7 +535,7 @@ function render(){
   $("prog").style.width=(i<0?0:Math.min(1,(i+1)/(n+1))*100)+"%";
   if(i<0){g.innerHTML=`<span class="tag">${m.grp} · ${m.min} min · free</span><h1>${m.title}</h1><p class="lead">${m.hook}</p>
     <div class="why">${m.why.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("")}</div>
-    <div class="nav"><a class="ghost" href="#all">All checks</a><button class="btn" id="go">Start my check →</button></div>`}
+    <div class="nav"><a class="ghost" href="index.html">← Home</a><a class="ghost" href="#all">All quizzes</a><button class="btn" id="go">Start my check →</button></div>`}
   else if(i<n){const st=F[i];init(st);
     g.innerHTML=`<div class="qhead">Step ${i+1} of ${n}</div>${stepHTML(st)}<div class="nav"><button class="ghost" id="bk">← Back</button>${st.t==="chips"||st.t==="card"?"":'<button class="btn" id="nx">Next →</button>'}</div>`}
   else{F.forEach(init);R=m.result(s);window.lt&&lt("check_done",cur);
@@ -542,7 +545,7 @@ function render(){
     <a class="wa big" id="send" href="${waHref(R)}" target="_blank" rel="noopener">${WAICON}WhatsApp my result</a>
     <p class="tiny">I reply to every message myself. Your result stays private.</p></div>
     <div class="more"><b>Try another check</b><div class="chips">${ORDER.filter(x=>x!==cur).map(x=>`<a class="chip" href="#${x}">${M[x].title}</a>`).join("")}</div></div>
-    <div class="nav"><button class="ghost" id="bk">← Change my answers</button><a class="ghost" href="#all">All checks</a></div>
+    <div class="nav"><button class="ghost" id="bk">← Change my answers</button><a class="ghost" href="#all">All quizzes</a><a class="ghost" href="index.html">← Home</a></div>
     <p class="fine" style="margin-bottom:0">For general learning only. Not a recommendation to buy, change or cancel any product. All amounts are estimates. Prepared by Levi Yudharaj.</p>`;
     animate(g)}
   g.classList.remove("in");void g.offsetWidth;g.classList.add("in");
