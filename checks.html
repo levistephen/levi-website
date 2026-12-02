@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23164849%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2728%27 fill=%27white%27 text-anchor=%27middle%27%3ELY%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Money Checks · Levi Yudharaj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and caring, very few words
+   IDEA a clinic check-up card: one question at a time, then your result drawn as a picture
+   PICTURE an animated illustration for each check; the result drawn large (gap bars, gauges, timelines)
+   COLOUR Levi's series palette: terracotta, cream, deep brown, gold coins, green only for "covered"
+   TYPE Poppins
+   LAYOUT home: title + picture, then 8 check cards; check: picture left (top on phone), question right */
+:root{color-scheme:dark;
+--bg:light-dark(#f7f3ec,#0b1f20);--card:light-dark(#ffffff,#123033);--ink:light-dark(#1d2a2a,#eef5f3);
+--mut:light-dark(#4f5d5c,#a9c4bf);--line:light-dark(#e6e0d6,#1f4447);--soft:light-dark(#e3efec,#173c3e);
+--t:#17736a;--td:light-dark(#0f4f4a,#7fd1c3);--wa:#1d9e50}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800;color:var(--td)}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+b{font-weight:700}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:17px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand i{width:32px;height:32px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px;min-height:44px;white-space:nowrap;border:0;cursor:pointer}
+.wa svg{width:20px;height:20px;fill:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--t);color:#fff;font-weight:700;border:0;border-radius:999px;padding:12px 26px;min-height:48px;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#0f4f4a;transform:translateY(-1px)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #7fd1c3;outline-offset:2px}
+.lead{font-size:18px;color:var(--mut);max-width:520px;margin:12px 0 24px}
+.tag{display:inline-block;background:var(--soft);color:var(--td);font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(24px,5vw,56px)}
+.hart{background:linear-gradient(160deg,#e3efec,#bfdcd5);border-radius:28px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.hart svg{width:92%;height:auto}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:26px;color:var(--td);line-height:1.1}
+.stats span{font-size:13px;color:var(--mut)}
+.grp{font-size:15px;font-weight:700;color:var(--mut);margin:34px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mc{display:flex;flex-direction:column;background:var(--card);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.mc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,53,54,.14)}
+.mart{background:linear-gradient(160deg,#f1f7f5,#cfe6e0);aspect-ratio:4/3;display:grid;place-items:center}
+.mart svg{width:88%;height:auto}
+.mtx{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mtx small{font-size:13px;color:var(--mut);font-weight:600}
+.mtx p{margin:0;font-size:14px;color:var(--mut);flex:1}
+.mtx .go{font-weight:700;color:var(--td);font-size:14px}
+.about{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--b,#0f3536);background:#0f3536;color:#e3efec;border-radius:24px;padding:26px clamp(20px,3vw,36px);margin:44px 0 20px}
+.about .av{width:64px;height:64px;border-radius:50%;background:var(--t);display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff}
+.about h3{color:#fff}
+.about p{margin:4px 0 0;color:#d6e7e3;font-size:15px}
+.fine{font-size:13px;color:var(--mut);text-align:center;margin:8px auto 34px;max-width:640px}
+
+/* flow */
+.bar{position:sticky;top:61px;z-index:20;height:6px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--t);transition:width .4s}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start;padding-block:28px 40px}
+.fart{position:sticky;top:90px;background:linear-gradient(160deg,#e3efec,#bfdcd5);border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.fart svg{width:90%;height:auto}
+.stage{background:var(--card);border-radius:24px;padding:clamp(22px,3.4vw,40px);border:1px solid var(--line)}
+.stage.in{animation:slide .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.qhead{font-size:13px;font-weight:700;color:var(--t);margin-bottom:10px}
+.hint{color:var(--mut);margin:8px 0 0;font-size:15px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 26px}
+.why div{background:var(--soft);border-radius:16px;padding:14px;animation:pop .5s backwards}
+.why div:nth-child(2){animation-delay:.12s}.why div:nth-child(3){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.why b{display:block;font-size:clamp(20px,2.6vw,26px);color:var(--td);line-height:1.15}
+.why span{font-size:13px;color:var(--mut);line-height:1.35;display:block;margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.numbox{display:flex;align-items:baseline;gap:8px;margin:26px 0 8px;border-bottom:3px solid var(--t);padding-bottom:4px}
+.numbox span{font-size:22px;font-weight:700;color:var(--mut)}
+.numbox input{border:0;background:transparent;font-size:clamp(36px,6vw,52px);font-weight:800;width:100%;padding:0;color:var(--td);outline:0}
+input[type=range]{width:100%;accent-color:var(--t);height:32px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--t)}
+.chip.on{background:var(--t);border-color:var(--t);color:#fff}
+.chips.big{flex-direction:column}
+.chips.big .chip{text-align:left;border-radius:16px;padding:16px 20px;font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.tile{border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;transition:all .2s}
+.tile.on{border-color:var(--t);background:var(--soft)}
+.tg{border:0;background:none;text-align:left;font-weight:600;font-size:15px;line-height:1.3;cursor:pointer;padding:4px 0 4px 28px;position:relative;min-height:36px}
+.tg::before{content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:6px;border:2px solid var(--mut)}
+.tile.on .tg::before{background:var(--t);border-color:var(--t);box-shadow:inset 0 0 0 3px var(--soft)}
+.amt{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.amt input{width:100%;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.tile:not(.on) .amt{opacity:.4}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0f3536;color:#fff;border-radius:14px;padding:14px 18px;margin-top:14px;position:sticky;bottom:12px}
+.tot b{font-size:24px;color:#ffd27a;white-space:nowrap}
+.qcard{background:var(--soft);border-radius:20px;padding:24px;margin-top:16px}
+.qn{font-weight:800;color:var(--t);font-size:14px;margin-bottom:8px}
+.qcard p{margin:10px 0 0;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.opt{flex:1 1 140px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px;min-height:52px;font-weight:700;cursor:pointer;transition:all .15s}
+.opt:hover{border-color:var(--t)}
+.opt.on{background:var(--t);color:#fff;border-color:var(--t)}
+
+/* result */
+.res{background:linear-gradient(160deg,#0f3536,#164849);color:#fff;border-radius:22px;padding:clamp(20px,3vw,30px);margin:-4px 0 0}
+.bn{text-align:center;margin-bottom:18px}
+.bn .a,.bn .c{color:#d6e7e3;font-size:15px}
+.bn .n{font-size:clamp(44px,8vw,68px);font-weight:800;color:#ffd27a;line-height:1.1;white-space:nowrap;animation:pop .6s}
+.lines{list-style:none;padding:0;margin:16px 0 0}
+.lines li{background:rgba(255,255,255,.08);border-radius:12px;padding:11px 14px;margin:8px 0;font-size:15px;animation:pop .5s backwards}
+.lines li:nth-child(2){animation-delay:.15s}.lines li:nth-child(3){animation-delay:.3s}
+.lines b{color:#ffd27a}
+.gb{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;margin-top:14px}
+.gbt{font-weight:700;margin-bottom:4px}
+.gr{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;margin:9px 0;font-size:14px;color:#d6e7e3}
+.gr b{color:#fff;text-align:right;white-space:nowrap}
+.gr.gp b{color:#ff8f70;font-size:17px}
+.tr{position:relative;height:22px;background:rgba(255,255,255,.1);border-radius:7px;overflow:hidden;display:flex}
+.tr i{display:block;height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.tr .nd{background:#d6e7e3}
+.tr .gx{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#ff7a59 0 6px,#e0583a 6px 12px);transition-delay:.5s}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#d6e7e3}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio div{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 8px;text-align:center}
+.trio b{display:block;font-size:clamp(16px,2.4vw,21px);color:#ffd27a;white-space:nowrap}
+.trio span{font-size:13px;color:#d6e7e3}
+.ringw{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.07);border-radius:14px;padding:12px 16px;margin-top:14px}
+.ringw svg{width:110px;flex:none}
+.ringw p{margin:0;color:#d6e7e3;font-size:15px}
+.rb{fill:none;stroke:rgba(255,255,255,.14);stroke-width:12}
+.rf{fill:none;stroke:#ffd27a;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)}
+.rt{fill:#fff;font-size:24px;font-weight:800;font-family:Poppins,sans-serif}
+.rw{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px 10px;margin-top:4px}
+.rwt{position:relative;height:30px;border-radius:9px;background:repeating-linear-gradient(45deg,rgba(255,122,89,.55) 0 6px,rgba(224,88,58,.55) 6px 12px)}
+.rwt i{position:absolute;left:0;top:0;bottom:0;width:0;background:#8fd3a8;border-radius:9px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.rwl{display:flex;justify-content:space-between;font-size:13px;color:#d6e7e3;margin-top:6px;gap:8px}
+.rwk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#d6e7e3;margin-top:2px}
+.rwk span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.st{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px;margin:8px 0}
+.stt{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.stt span{color:#d6e7e3;white-space:nowrap}
+.sr{display:grid;grid-template-columns:74px minmax(0,1fr) 112px;gap:8px;align-items:center;font-size:13px;color:#d6e7e3;margin-top:6px}
+.sr em{font-style:normal;text-align:right;white-space:nowrap;color:#fff}
+.t2{height:12px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.t2 i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.t2 .no{background:#ff7a59}.t2 .yes{background:#8fd3a8}
+.gauge{display:block;width:min(300px,100%);margin:0 auto}
+.small{font-size:13px;color:#b9d3ce;margin:10px 0 0}
+.cta{text-align:center;margin-top:22px;background:linear-gradient(160deg,#e3efec,#cfe6e0);color:#1d2a2a;border-radius:22px;padding:24px 20px}
+.cta h3{color:#0f4f4a;font-size:22px}
+.cta p{margin:6px auto 14px;max-width:420px;font-size:15px}
+.nm{display:block;max-width:320px;margin:0 auto 14px;text-align:left;font-size:14px;font-weight:600}
+.nm input{display:block;width:100%;margin-top:4px;font-size:16px;padding:10px 12px;border:2px solid #d6e7e3;border-radius:12px;background:#fff;color:#1d2a2a}
+.wa.big{font-size:17px;padding:14px 26px}
+.tiny{font-size:13px;color:#4f5d5c;margin:12px 0 0}
+.more{margin-top:22px}
+.more .chips{margin-top:8px}
+.more a.chip{text-decoration:none;color:var(--ink);font-size:14px}
+
+/* art */
+.ft{fill:#17736a}.fd{fill:#0f4f4a}.fp{fill:#cfe6e0}.fp2{fill:#9fcac0}.fb{fill:#0f3536}.fg{fill:#e9b44c}.fg2{fill:#f6d27a}.fw{fill:#fff}.fc{fill:#fff8f1}.fgr{fill:#3f8a5f}.fsh{fill:rgba(15,53,54,.16)}
+.sk{fill:none;stroke:#0f3536;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.art *{transform-box:fill-box}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.coin{animation:fall 2.4s ease-in infinite;opacity:0}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(var(--dx,0),40px);opacity:0}}
+.drain{animation:drain 6s linear infinite;transform-origin:50% 100%}
+@keyframes drain{0%{transform:scaleY(1)}100%{transform:scaleY(.12)}}
+.fill{animation:fillup 6s linear infinite;transform-origin:50% 100%}
+@keyframes fillup{0%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
+.flick{animation:flick .5s steps(2) infinite}
+@keyframes flick{50%{opacity:.4}}
+.roll{animation:roll 4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes roll{0%{transform:scaleY(.25)}60%,100%{transform:scaleY(1)}}
+.grow{animation:grow 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes grow{0%{transform:scaleY(0)}25%,85%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.sun{animation:sun 6s ease-in-out infinite}
+@keyframes sun{50%{transform:translateY(12px)}}
+.rain{animation:rain 1.4s linear infinite}
+@keyframes rain{0%{transform:translateY(-20px);opacity:0}20%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+.draw{stroke-dasharray:100;animation:draw 4s ease-in-out infinite}
+@keyframes draw{0%,15%{stroke-dashoffset:100}55%,100%{stroke-dashoffset:0}}
+.tip{animation:tip 3.5s ease-in-out infinite;transform-box:view-box;transform-origin:120px 46px}
+@keyframes tip{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(-12deg)}}
+.scan{animation:scan 5s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translate(0,0)}35%{transform:translate(52px,24px)}70%{transform:translate(8px,68px)}}
+.needle{animation:needle 4s ease-in-out infinite;transform-box:view-box;transform-origin:120px 108px}
+@keyframes needle{0%,100%{transform:rotate(-62deg)}50%{transform:rotate(58deg)}}
+.pulse{animation:pulse 2s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.coin{opacity:1}}
+
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+ .flow{grid-template-columns:minmax(0,1fr);padding-top:14px;gap:14px}
+ .fart{position:relative;top:0;aspect-ratio:auto;height:190px}
+ .fart svg{height:100%;width:auto}
+}
+@media (max-width:600px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hart{order:-1;aspect-ratio:16/10}
+ .why{grid-template-columns:minmax(0,1fr)}
+ .why div{display:flex;align-items:baseline;gap:10px}
+ .why span{margin:0}
+ .tiles{grid-template-columns:minmax(0,1fr)}
+ .about{grid-template-columns:minmax(0,1fr);text-align:left}
+ .sr{grid-template-columns:62px minmax(0,1fr)}
+ .sr em{grid-column:2;text-align:left}
+ .top .wa span{display:none}
+}
+@media (max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script src="config.js"></script>
+<script src="track.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i>L</i>Levi Yudharaj</a>
+  <a class="wa" id="topwa" href="https://wa.me/60126914920" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg><span>WhatsApp me</span></a>
+</header>
+
+<main id="home">
+  <div class="wrap hero">
+    <div>
+      <span class="tag">Free · 3 to 5 minutes each</span>
+      <h1>Free money checks. See your gap in 5 minutes.</h1>
+      <p class="lead">Pick a check. Answer a few taps. See where you stand, in pictures, not jargon.</p>
+      <a class="btn" href="#leak">Start with the money leak check</a>
+      <div class="stats"><div><b>8</b><span>free checks</span></div><div><b>RM0</b><span>no cost, no sign-up</span></div><div><b>1 tap</b><span>to send me your result</span></div></div>
+    </div>
+    <div class="hart" id="homeart"></div>
+  </div>
+  <div class="wrap" id="groups"></div>
+  <div class="wrap">
+    <div class="about">
+      <div class="av">L</div>
+      <div><h3>Hi, I'm Levi.</h3><p>I read and reply to every message myself. No bots, no spam, no pressure. Just honest, simple help.</p></div>
+      <a class="wa big" href="https://wa.me/60126914920?text=Hi%20Levi!%20I%20saw%20your%20money%20checks." target="_blank" rel="noopener">WhatsApp +60 12-691 4920</a>
+    </div>
+    <p class="fine">For general learning only. These checks do not consider your personal situation and are not a recommendation to buy, change or cancel any product. All amounts are estimates. Prepared by Levi Yudharaj.</p>
+  </div>
+</main>
+
+<main id="flowv" hidden>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="wrap flow">
+    <div class="fart" id="fart"></div>
+    <div class="stage" id="stage"></div>
+  </div>
+</main>
+
+<script>
+{
+const WA="60126914920";
+const $=id=>document.getElementById(id);
+const fmt=v=>(v<0?"-":"")+"RM"+Math.round(Math.abs(v)).toLocaleString("en-MY");
+const pn=v=>Math.max(0,parseFloat(String(v).replace(/[^0-9.]/g,""))||0);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RMO=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const WAICON=$("topwa").querySelector("svg").outerHTML;
+
+/* ---------- pictures ---------- */
+const coin=(x,y,d,dx)=>`<g class="coin" style="animation-delay:${d}s;--dx:${dx}px"><circle cx="${x}" cy="${y}" r="8" class="fg"/><circle cx="${x}" cy="${y}" r="4.5" class="fg2"/></g>`;
+const stack=(x,h,d)=>{let c="";for(let k=0;k<h;k++)c+=`<rect x="${x}" y="${150-k*9}" width="26" height="8" rx="3" class="${k%2?"fg2":"fg"}"/>`;return `<g class="grow" style="animation-delay:${d}s">${c}</g>`};
+const ART={
+home:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><ellipse cx="120" cy="180" rx="80" ry="7" class="fsh"/>
+<rect x="46" y="20" width="148" height="158" rx="14" class="fp2"/><rect x="40" y="16" width="148" height="158" rx="14" class="fw"/>
+<rect x="88" y="6" width="52" height="22" rx="7" class="fb"/>
+<path d="M76 108 A44 44 0 0 1 98 69.9" fill="none" stroke="#3f8a5f" stroke-width="12"/><path d="M98 69.9 A44 44 0 0 1 142 69.9" fill="none" stroke="#e9b44c" stroke-width="12"/><path d="M142 69.9 A44 44 0 0 1 164 108" fill="none" stroke="#17736a" stroke-width="12"/>
+<g class="needle"><path d="M117 108 L120 70 L123 108Z" class="fb"/></g><circle cx="120" cy="108" r="8" class="fb"/>
+<path d="M60 136 h22 l6 -12 l8 22 l7 -16 l5 6 h52" class="sk draw" pathLength="100" style="stroke:#17736a;stroke-width:4"/>
+<rect x="60" y="152" width="70" height="7" rx="3" class="fp"/><rect x="60" y="162" width="46" height="7" rx="3" class="fp"/>
+${coin(206,120,0,0)}${coin(214,140,.8,-6)}<circle cx="24" cy="160" r="12" class="fg"/><circle cx="24" cy="160" r="7" class="fg2"/></svg>`,
+leak:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><ellipse cx="118" cy="178" rx="78" ry="7" class="fsh"/>
+<g class="bob"><rect x="76" y="118" width="16" height="30" rx="7" class="fd"/><rect x="140" y="118" width="16" height="30" rx="7" class="fd"/>
+<path d="M82 52 L90 26 L112 48Z" class="fd"/><path d="M50 88 q-16 -2 -12 -16" class="sk"/>
+<ellipse cx="115" cy="90" rx="66" ry="48" class="ft"/><path d="M52 104 C70 136 150 144 178 104 C160 128 76 130 52 104Z" class="fd" opacity=".45"/>
+<ellipse cx="96" cy="70" rx="34" ry="13" class="fw" opacity=".2"/><ellipse cx="180" cy="94" rx="14" ry="16" class="fd"/>
+<circle cx="176" cy="90" r="2.6" class="fb"/><circle cx="184" cy="97" r="2.6" class="fb"/><circle cx="152" cy="76" r="5" class="fb"/>
+<rect x="98" y="44" width="34" height="7" rx="3.5" class="fb"/><path d="M114 137 l6 -10 l-6 -6 l7 -9" fill="none" stroke="#0f3536" stroke-width="3"/></g>
+${coin(116,140,0,-8)}${coin(116,140,.8,6)}${coin(116,140,1.6,-2)}
+<circle cx="70" cy="170" r="8" class="fg"/><circle cx="160" cy="172" r="7" class="fg"/></svg>`,
+pay:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><ellipse cx="110" cy="180" rx="66" ry="6" class="fsh"/>
+<path d="M70 26 H150 C150 70 118 82 112 94 C118 106 150 118 150 162 H70 C70 118 102 106 108 94 C102 82 70 70 70 26Z" fill="rgba(255,255,255,.55)" stroke="#9fcac0" stroke-width="4"/>
+<path class="drain fg" d="M78 36 H142 C140 64 118 76 110 88 C102 76 80 64 78 36Z"/>
+<rect class="flick fg" x="108.5" y="90" width="3" height="66"/>
+<path class="fill fg" d="M76 160 H144 C142 138 124 126 110 124 C96 126 78 138 76 160Z"/>
+<rect x="56" y="14" width="108" height="14" rx="6" class="fb"/><rect x="56" y="160" width="108" height="14" rx="6" class="fb"/>
+<g class="bob"><rect x="168" y="48" width="58" height="74" rx="8" class="fw"/><rect x="176" y="58" width="34" height="6" rx="3" class="fp2"/><rect x="176" y="70" width="42" height="5" rx="2" class="fp"/><rect x="176" y="80" width="38" height="5" rx="2" class="fp"/>
+<path d="M184 92 l26 20 M210 92 l-26 20" stroke="#17736a" stroke-width="6" stroke-linecap="round"/></g></svg>`,
+hospital:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><ellipse cx="120" cy="180" rx="100" ry="7" class="fsh"/>
+<rect x="20" y="58" width="104" height="118" rx="6" class="fp"/><rect x="104" y="58" width="20" height="118" class="fp2"/><rect x="14" y="48" width="116" height="16" rx="5" class="ft"/>
+<rect x="52" y="14" width="40" height="40" rx="9" class="fw"/><path d="M72 22v24M60 34h24" stroke="#17736a" stroke-width="8" stroke-linecap="round" class="pulse"/>
+<g class="fc"><rect x="32" y="76" width="18" height="16" rx="3"/><rect x="60" y="76" width="18" height="16" rx="3"/><rect x="88" y="76" width="14" height="16" rx="3"/><rect x="32" y="104" width="18" height="16" rx="3"/><rect x="60" y="104" width="18" height="16" rx="3"/><rect x="88" y="104" width="14" height="16" rx="3"/></g>
+<rect x="52" y="136" width="34" height="40" rx="4" class="fd"/>
+<g class="roll"><rect x="140" y="24" width="56" height="128" rx="4" class="fw"/><rect x="148" y="36" width="34" height="5" rx="2" class="fp2"/><rect x="148" y="48" width="40" height="4" rx="2" class="fp"/><rect x="148" y="58" width="36" height="4" rx="2" class="fp"/><rect x="148" y="68" width="40" height="4" rx="2" class="fp"/><rect x="148" y="78" width="30" height="4" rx="2" class="fp"/><rect x="148" y="88" width="40" height="4" rx="2" class="fp"/><rect x="148" y="100" width="40" height="3" rx="1" class="fb"/><rect x="160" y="110" width="28" height="10" rx="3" class="ft"/></g>
+<rect x="196" y="122" width="34" height="54" rx="8" fill="rgba(255,255,255,.6)" stroke="#9fcac0" stroke-width="3"/><rect x="200" y="140" width="26" height="32" rx="5" class="fg drain"/></svg>`,
+retire:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><circle cx="186" cy="52" r="26" class="fg sun" opacity=".9"/>
+<path d="M0 166 Q120 150 240 166 V190 H0Z" class="fp2"/>
+${stack(20,9,0)}${stack(56,8,.25)}${stack(92,6,.5)}${stack(128,4,.75)}${stack(164,2,1)}
+<rect x="200" y="132" width="26" height="26" rx="4" fill="none" stroke="#17736a" stroke-width="3" stroke-dasharray="5 4"/>
+<g font-family="Poppins,sans-serif" font-size="11" fill="#0f3536" text-anchor="middle"><text x="33" y="180">60</text><text x="69" y="180">65</text><text x="105" y="180">70</text><text x="141" y="180">75</text><text x="177" y="180">80</text><text x="213" y="180">85</text></g></svg>`,
+legacy:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><ellipse cx="120" cy="180" rx="84" ry="7" class="fsh"/>
+<g stroke="#9fb6c8" stroke-width="3" stroke-linecap="round"><line class="rain" x1="20" y1="20" x2="16" y2="34"/><line class="rain" style="animation-delay:.5s" x1="40" y1="40" x2="36" y2="54"/><line class="rain" style="animation-delay:.9s" x1="200" y1="24" x2="196" y2="38"/><line class="rain" style="animation-delay:.3s" x1="222" y1="50" x2="218" y2="64"/><line class="rain" style="animation-delay:1.1s" x1="12" y1="70" x2="8" y2="84"/></g>
+<path d="M120 76 V158 q0 12 -12 12" class="sk"/>
+<path d="M44 78 Q120 0 196 78Z" class="ft"/><path d="M120 39 Q160 40 196 78 H120Z" class="fd" opacity=".5"/>
+<path d="M44 78 q19 -12 38 0 q19 -12 38 0 q19 -12 38 0 q19 -12 38 0" class="fd"/>
+<circle cx="88" cy="108" r="11" class="fb"/><rect x="74" y="122" width="28" height="48" rx="12" class="fb"/>
+<circle cx="152" cy="108" r="11" class="fd"/><rect x="138" y="122" width="28" height="48" rx="12" class="fd"/>
+<g class="bob"><circle cx="120" cy="130" r="8" class="fp2"/><rect x="110" y="140" width="20" height="30" rx="9" class="fp2"/></g></svg>`,
+mistakes:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><ellipse cx="120" cy="180" rx="60" ry="6" class="fsh"/>
+<g class="bob"><path d="M120 14 L180 36 V86 C180 126 152 152 120 166 C88 152 60 126 60 86 V36Z" class="ft"/>
+<path d="M120 14 L180 36 V86 C180 126 152 152 120 166Z" class="fd" opacity=".45"/>
+<path d="M94 88 l18 18 l34 -38" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 16 l-8 26 l12 14 l-10 22" fill="none" stroke="#fff8f1" stroke-width="4" class="draw" pathLength="100"/>
+<path d="M178 60 l-18 8 l6 14" fill="none" stroke="#fff8f1" stroke-width="4" class="draw" pathLength="100" style="animation-delay:.6s"/></g>
+<circle cx="40" cy="60" r="12" class="fg"/><rect x="38" y="52" width="4" height="10" rx="2" class="fb"/><circle cx="40" cy="67" r="2.4" class="fb"/>
+<circle cx="204" cy="120" r="12" class="fg pulse"/><rect x="202" y="112" width="4" height="10" rx="2" class="fb"/><circle cx="204" cy="127" r="2.4" class="fb"/></svg>`,
+overpay:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><ellipse cx="120" cy="180" rx="70" ry="7" class="fsh"/>
+<rect x="116" y="44" width="8" height="126" rx="4" class="fb"/><rect x="84" y="164" width="72" height="12" rx="6" class="fb"/>
+<g class="tip"><rect x="36" y="42" width="168" height="9" rx="4.5" class="fd"/>
+<path d="M56 50 L40 104 M56 50 L72 104 M184 50 L168 104 M184 50 L200 104" stroke="#0f3536" stroke-width="2"/>
+<path d="M30 104 H82 Q78 120 56 120 Q34 120 30 104Z" class="ft"/><path d="M158 104 H210 Q206 120 184 120 Q162 120 158 104Z" class="ft"/>
+${[0,1,2,3,4].map(k=>`<rect x="42" y="${94-k*9}" width="28" height="8" rx="3" class="${k%2?"fg2":"fg"}"/>`).join("")}
+<path d="M184 82 l10 4 v8 c0 6 -5 10 -10 12 c-5 -2 -10 -6 -10 -12 v-8z" class="fgr"/></g>
+<circle cx="120" cy="44" r="9" class="fb"/></svg>`,
+truths:`<svg viewBox="0 0 240 190" class="art" aria-hidden="true"><ellipse cx="116" cy="180" rx="66" ry="6" class="fsh"/>
+<rect x="66" y="20" width="112" height="152" rx="9" class="fp2"/><rect x="60" y="14" width="112" height="152" rx="9" class="fw"/>
+<rect x="74" y="30" width="60" height="8" rx="4" class="ft"/>
+${[48,60,72,84,96,108,120].map((y,k)=>`<rect x="74" y="${y}" width="${[84,76,84,66,80,84,70][k]}" height="5" rx="2.5" class="fp"/>`).join("")}
+<rect x="74" y="140" width="84" height="3" rx="1.5" class="ft"/><rect x="74" y="147" width="70" height="3" rx="1.5" class="ft"/>
+<g class="scan"><circle cx="100" cy="62" r="24" fill="rgba(255,248,241,.35)" stroke="#0f3536" stroke-width="7"/><path d="M117 79 l22 22" stroke="#0f3536" stroke-width="10" stroke-linecap="round"/></g></svg>`
+};
+
+/* ---------- result visuals ---------- */
+const COLS=["#8fd3a8","#7cc0e8","#f2c46b"];
+function gapBar(title,need,parts,needLabel){
+  const have=parts.reduce((t,p)=>t+p.amt,0),gap=Math.max(0,need-have),sc=Math.max(need,have,1);
+  return {gap,html:`<div class="gb"><div class="gbt">${title}</div>
+  <div class="gr"><span>Need</span><div class="tr"><i class="nd" data-w="${need/sc*100}"></i></div><b>${fmt(need)}</b></div>
+  <div class="gr"><span>Have</span><div class="tr">${parts.map((p,k)=>`<i style="background:${COLS[k]};transition-delay:${.2+k*.2}s" data-w="${p.amt/sc*100}"></i>`).join("")}</div><b>${fmt(have)}</b></div>
+  <div class="gr gp"><span>Gap</span><div class="tr"><i class="gx" style="left:${have/sc*100}%" data-w="${gap/sc*100}"></i></div><b>${fmt(gap)}</b></div>
+  <div class="lg"><span style="--c:#d6e7e3">${needLabel}</span>${parts.map((p,k)=>`<span style="--c:${COLS[k]}">${p.label}</span>`).join("")}${gap>0?'<span style="--c:#ff7a59">Gap</span>':""}</div></div>`};
+}
+function ring(f,label,sub){const r=52,c=2*Math.PI*r;f=Math.max(0,Math.min(1,f));
+  return `<div class="ringw"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${r}" class="rb"/><circle cx="65" cy="65" r="${r}" class="rf" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c*(1-f)}" transform="rotate(-90 65 65)"/><text x="65" y="73" text-anchor="middle" class="rt">${label}</text></svg><p>${sub}</p></div>`}
+function track(f,l,r,keys){f=Math.max(0,Math.min(1,f));return `<div class="rw"><div class="rwt"><i data-w="${f*100}"></i></div><div class="rwl"><span>${l}</span><span>${r}</span></div><div class="rwk">${keys}</div></div>`}
+function trio(a){return `<div class="trio">${a.map(([l,v])=>`<div><b data-count="${v}">RM0</b><span>${l}</span></div>`).join("")}</div>`}
+function gauge(f,label){f=Math.max(0,Math.min(1,f));return `<svg class="gauge" viewBox="0 0 240 140"><path d="M30 120 A90 90 0 0 1 210 120" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="20"/>
+<path d="M30 120 A90 90 0 0 1 210 120" fill="none" stroke="#ffd27a" stroke-width="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-off="${100-f*100}" class="rf" style="stroke-linecap:butt"/>
+<g class="gn" style="transform-origin:120px 120px;transform:rotate(-90deg);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)" data-rot="${-90+180*f}"><path d="M116 120 L120 46 L124 120Z" fill="#fff"/></g><circle cx="120" cy="120" r="10" fill="#fff"/>
+<text x="30" y="138" fill="#d6e7e3" font-size="12" font-family="Poppins" text-anchor="middle">Low</text><text x="210" y="138" fill="#d6e7e3" font-size="12" font-family="Poppins" text-anchor="middle">High</text></svg>`}
+function animate(root){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    root.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");
+    root.querySelectorAll("[data-off]").forEach(e=>e.setAttribute("stroke-dashoffset",e.dataset.off));
+    root.querySelectorAll("[data-rot]").forEach(e=>e.style.transform=`rotate(${e.dataset.rot}deg)`);
+  }));
+  root.querySelectorAll("[data-count]").forEach(el=>{const v=+el.dataset.count;
+    if(RMO){el.textContent=fmt(v);return}
+    const t0=performance.now(),d=1200;const tick=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=fmt(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);});
+}
+
+/* ---------- data ---------- */
+const T=(k,name,amt,on,habit)=>({k,name,amt,on,habit});
+const LEAKS=[T("food","Food delivery",150,1,"Cook or tapau 2 more days a week"),T("drink","Drinks and snacks",100,1,"Bring your own drink 3 days a week"),T("shop","Online shopping and sales",100,1,"Wait 24 hours before you buy online"),T("apps","Apps and subscriptions",40,1,"Cancel 1 app you did not use this month"),T("fees","Late fees and card interest",80,0,"Set auto-pay for every bill"),T("impulse","Impulse buys",60,1,"Make a list before you shop"),T("rides","Rides, parking, summons",80,0,"Combine errands into one trip"),T("bnpl","Buy now, pay later",100,0,"Finish old instalments before new ones"),T("belanja","Belanja and lending",80,0,"Set a monthly treat budget"),T("phone","Phone data you don't use",30,0,"Switch to a plan that fits"),T("waste","Groceries thrown away",60,0,"Plan meals before you shop")];
+const BILLS=[T("home","Housing loan or rent",1500,1),T("car","Car loan and petrol",900,1),T("food","Food and groceries",1200,1),T("util","Bills and phone",350,1),T("kids","Children's school",600,s=>s.who==="fam"),T("parents","Allowance for parents",400,s=>s.who!=="fam"),T("debt","Loans and credit card",300,0),T("commit","Monthly commitments",300,1),T("care","Caregiver at home",800,1),T("ride","Transport to treatment",250,1),T("follow","Follow-up care",500,1)];
+const STAYS=[["Dengue fever",7000],["Appendix surgery",18000],["Slipped disc surgery",35000],["Heart stent",45000],["Cancer, first year",150000]];
+const SETS={
+ parent:{label:"parent",mon:4000,yrs:15,monq:"Monthly living costs your family needs",items:[T("home","Housing loan balance",400000,1),T("edu","Children's education",150000,1),T("car","Car loan balance",60000,1),T("debt","Other loans and cards",20000,0),T("final","Final expenses",15000,1)]},
+ biz:{label:"business owner",mon:6000,yrs:10,monq:"Monthly living costs your family needs",items:[T("guar","Business loans I guaranteed",300000,1),T("keep","Keep the business running 6 months",150000,1),T("share","Partners buy my share",500000,1),T("home","Housing loan balance",400000,0),T("final","Final expenses",15000,1)]},
+ senior:{label:"senior",mon:2500,yrs:5,monq:"Monthly living costs for your spouse",items:[T("final","Funeral and final expenses",20000,1),T("med","Last medical bills",50000,1),T("gift","Gift for children and grandchildren",100000,1),T("estate","Legal costs after death",10000,1),T("debt","Loans still owed",10000,0)]}};
+const PAYQ={t:"num",k:"pm",q:"What you pay for insurance each month",unit:"rm",min:0,max:3000,step:10,def:300,pre:[100,300,600,1000]};
+const AGE70={t:"num",k:"age",q:"Your age",unit:"age",min:18,max:69,step:1,def:30};
+const on=(s,k,items)=>items.filter(x=>s[k][x.k].on).map(x=>({...x,amt:s[k][x.k].amt}));
+const sum=a=>a.reduce((t,x)=>t+x.amt,0);
+const by70=s=>s.pm*12*(70-Math.min(69,Math.max(18,s.age)));
+
+const M={
+leak:{grp:"Money",min:3,title:"Is your money leaking?",hook:"Find the small spends that quietly eat your pay.",
+ why:[["RM10","a day adds up to RM3,650 a year"],["RM72,000","lost by 60 from RM200 a month, starting at 30"],["3 min","to find your leaks"]],
+ steps:[{t:"num",k:"pay",q:"Your monthly take-home pay",unit:"rm",min:1000,max:30000,step:100,def:4000,pre:[3000,5000,8000,12000]},
+  {t:"num",k:"age",q:"Your age",unit:"age",min:18,max:59,step:1,def:30},
+  {t:"tiles",k:"lk",q:"Tap what you spend on each month",hint:"Change the amounts to match your life.",items:LEAKS,tot:"My leak each month"}],
+ cta:"Get a free Money Health Check",
+ result(s){const it=on(s,"lk",LEAKS),m=sum(it),yrs=60-Math.min(59,Math.max(18,s.age)),total=m*12*yrs,top=[...it].sort((a,b)=>b.amt-a.amt)[0],pct=s.pay?Math.round(m/s.pay*100):0;
+  return{pre:"If nothing changes, you lose",big:fmt(total),post:`by age 60. That's ${fmt(m)} a month for ${yrs} years.`,
+  vis:trio([["in 1 year",m*12],["in 5 years",m*60],["in 10 years",m*120]])+ring(pct/100,pct+"%","of your pay leaks away every month."),
+  lines:[s.pay?`That's <b>${(total/(s.pay*12)).toFixed(1)} years</b> of your salary.`:"",top?`Biggest leak: <b>${esc(top.name.toLowerCase())}</b>. ${top.habit}.`:"","Save first on payday. Even <b>RM100</b> is a start."].filter(Boolean),
+  wa:`I did your 'Is Your Money Leaking?' check. I leak ${fmt(m)} a month. Can I get my free Money Health Check?`}}},
+pay:{grp:"Protection",min:5,title:"What if your pay stopped?",hook:"If a serious illness kept you from work, how long could you pay your bills?",
+ why:[["1 in 3","Malaysian cancer patients' households fell below the poverty line within a year"],["3–5 yrs","of income: the common rule for illness cover"],["RM0","your medical card pays toward your rent"]],
+ steps:[{t:"chips",k:"who",q:"Who depends on your pay?",opts:[["me","Just me"],["fam","Me and my family"]],resets:["bills"]},
+  {t:"num",k:"pay",q:"Your monthly take-home pay",unit:"rm",min:1000,max:40000,step:100,def:5000,pre:[3000,5000,8000,15000]},
+  {t:"num",k:"sav",q:"Savings you could use",hint:"Cash and savings, not EPF.",unit:"rm",min:0,max:500000,step:1000,def:15000,pre:[5000,15000,50000,100000]},
+  {t:"num",k:"have",q:"Cash you'd get if diagnosed with a serious illness",hint:"From a critical illness plan. Not sure? Put 0.",unit:"rm",min:0,max:2000000,step:10000,def:0,pre:[0,100000,300000,500000]},
+  {t:"tiles",k:"bills",q:"Bills that keep coming while you recover",items:BILLS,tot:"I need each month"}],
+ result(s){const m=sum(on(s,"bills",BILLS)),mo=m>0?(s.sav+s.have)/m:0,need=s.pay*60;
+  const run=mo>=24?(mo/12).toFixed(1)+" years":mo<1?"under 1 month":Math.floor(mo)+(Math.floor(mo)===1?" month":" months");
+  const g=gapBar("If illness stopped your pay",need,[{label:"Critical illness cash",amt:s.have}],"5 years of pay");
+  return{pre:"Without your pay, your money lasts",big:run,post:`Your bills while ill: ${fmt(m)} a month.`,
+  vis:track(mo/60,"Today","5 years",`<span style="--c:#8fd3a8">Covered</span><span style="--c:#ff7a59">No money left</span>`)+g.html,
+  lines:[g.gap>0?`Gap <b>${fmt(g.gap)}</b>. That's <b>${s.pay?Math.round(g.gap/s.pay):0} months</b> of pay with no plan.`:"Your cover meets the 5-year target.","A medical card pays the hospital. <b>Not your rent, car or food.</b>","Recovery can take years. Plan for <b>5 years</b> of income."],
+  wa:`I did your 'What If Your Pay Stopped?' check. My money would last ${run} and my gap is ${fmt(g.gap)}. Can I get my free Policy Health Check?`}}},
+hospital:{grp:"Protection",min:4,title:"Could one hospital bill wipe you out?",hook:"See what 5 common hospital stays would do to your savings.",
+ why:[["~15%","rise in medical costs in 2025, reported by Bank Negara Malaysia"],["RM150k","example first-year cancer bill at a private hospital"],["Deposit","hospitals ask for one before treatment"]],
+ steps:[{t:"num",k:"exp",q:"Your monthly spending",hint:"Bills, food, loans, everything.",unit:"rm",min:500,max:30000,step:100,def:3500,pre:[2000,3500,6000,10000]},
+  {t:"num",k:"sav",q:"Your emergency savings",hint:"Money you can take out today.",unit:"rm",min:0,max:500000,step:1000,def:10000,pre:[2000,10000,30000,80000]},
+  {t:"num",k:"lim",q:"The most your medical card pays a year",hint:"Called the annual limit. No card? Put 0.",unit:"rm",min:0,max:3000000,step:50000,def:0,pre:[0,100000,1000000,2000000]},
+  {t:"chips",k:"emp",q:"Is your medical card from work?",opts:[["no","No, my own (or none)"],["yes","Yes, from work"]]}],
+ result(s){const r=.1,ded=500;let wipe=0;
+  const rows=STAYS.map(([n,a])=>{if(a>=s.sav)wipe++;const pN=s.sav>0?Math.min(100,a/s.sav*100):100,pY=s.sav>0?Math.min(100,Math.min(ded,a)/s.sav*100):100;
+   return `<div class="st"><div class="stt"><b>${n}</b><span>Bill ${fmt(a)}</span></div><div class="sr"><span>No card</span><div class="t2"><i class="no" data-w="${pN}"></i></div><em>${pN>=100?"Savings gone":Math.round(pN)+"% of savings"}</em></div><div class="sr"><span>With card</span><div class="t2"><i class="yes" data-w="${Math.max(1.5,pY)}"></i></div><em>You pay ${fmt(Math.min(ded,a))}</em></div></div>`}).join("");
+  const big=150000*Math.pow(1+r,10),fut=45000*Math.pow(1+r,10),cov=s.exp>0?s.sav/s.exp:0;
+  const g=gapBar("Cancer treatment in 10 years",big,[{label:"Medical card"+(s.emp==="yes"?" (work)":""),amt:s.lim},{label:"Savings",amt:s.sav}],"Bill in 10 years");
+  return{pre:"Without a medical card",big:wipe+" of 5",post:"hospital stays would wipe out your savings.",
+  vis:rows+`<p class="small">Example private hospital bills. "With card" assumes you pay the first RM500.</p>`+g.html,
+  lines:[s.lim===0?"No card: every bill comes from <b>your pocket</b>.":s.emp==="yes"?`Work cards usually end when you <b>change jobs or retire</b>.`:"Check your limit and room rate every year.",`In 10 years a heart stent could cost <b>${fmt(fut)}</b>.`,`Your savings cover <b>${cov.toFixed(1)} months</b> of spending. Aim for 3 to 6.`],
+  wa:`I did your 'Could One Hospital Bill Wipe You Out?' check. Without a medical card, ${wipe} of 5 hospital stays would wipe out my savings. My gap for a serious illness is ${fmt(g.gap)}. Can I get my free Policy Health Check?`}}},
+retire:{grp:"Future",min:4,title:"Will your money last as long as you do?",hook:"See your retirement gap and what closes it.",
+ why:[["RM390k","EPF's basic savings target at age 60"],["38%","of members had reached their basic target (May 2026)"],["25 yrs","is how long retirement can last, 60 to 85"]],
+ steps:[{t:"num",k:"age",q:"Your age",unit:"age",min:18,max:64,step:1,def:30},
+  {t:"num",k:"ret",q:"Age you want to stop working",unit:"age",min:45,max:70,step:1,def:60},
+  {t:"num",k:"spend",q:"Monthly spending you want in retirement",hint:"In today's money.",unit:"rm",min:500,max:30000,step:100,def:3000,pre:[2000,3000,5000,8000]},
+  {t:"num",k:"have",q:"Retirement savings you have now",hint:"EPF plus other retirement savings.",unit:"rm",min:0,max:5000000,step:1000,def:60000,pre:[20000,60000,150000,400000]},
+  {t:"num",k:"mon",q:"What you save each month for retirement",hint:"Include your EPF and employer share.",unit:"rm",min:0,max:20000,step:50,def:900,pre:[500,900,1500,3000]}],
+ result(s){const age=Math.min(64,Math.max(18,s.age));let ret=Math.max(age+1,Math.min(70,s.ret));const end=85,g=.05,inf=.03,post=.04,n=ret-age,Y=end-ret;
+  const fv=(pv,pmt,r,yrs)=>{const i=r/12,k=yrs*12;return pv*Math.pow(1+i,k)+pmt*(Math.pow(1+i,k)-1)/i};
+  const pmtFor=(t,r,yrs)=>{const i=r/12,k=yrs*12;return k<=0?t:t*i/(Math.pow(1+i,k)-1)};
+  const atRet=s.spend*Math.pow(1+inf,n),real=(1+post)/(1+inf)-1,need=atRet*12*(1-Math.pow(1+real,-Y))/real*(1+real);
+  const proj=fv(s.have,s.mon,g,n),pA=fv(s.have,0,g,n),gap=Math.max(0,need-proj);
+  let bal=proj,yr=0,dr=atRet*12;while(bal>=dr&&yr<Y+40){bal=(bal-dr)*(1+post);dr*=1+inf;yr++}
+  const out=ret+yr,extra=pmtFor(gap,g,n),extra5=n>5?pmtFor(gap,g,n-5):null;
+  const gb=gapBar("Your money at age "+ret,need,[{label:"Savings now, grown",amt:pA},{label:"What you'll keep saving",amt:proj-pA}],"Needed at "+ret);
+  return{pre:gap>0?"Your retirement gap":"You're on track, with extra of",big:fmt(gap>0?gap:proj-need),post:gap>0?`Your money could run out at ${out}, ${end-out} years early.`:"Keep going. Check again every year.",
+  vis:track((Math.min(out,end)-ret)/Y,"Age "+ret,"Age "+end,`<span style="--c:#8fd3a8">Money lasts</span>${gap>0?'<span style="--c:#ff7a59">Money runs out</span>':""}`)+gb.html,
+  lines:[`${fmt(s.spend)} a month today costs about <b>${fmt(atRet)}</b> at ${ret}.`,gap>0?`Close it: save about <b>${fmt(extra)} more</b> a month, from now.`:"Raise your saving each time your pay goes up.",gap>0&&extra5!==null?`Wait 5 years and it becomes <b>${fmt(extra5)}</b> a month.`:`Your plan must last <b>${Y} years</b> after you stop.`],
+  small:"Assumes savings grow 5% a year, prices rise 3% a year, and money must last to age 85.",
+  wa:`I did your 'Will Your Money Last?' retirement check. ${gap>0?"My gap is "+fmt(gap)+".":"I'm on track."} Can I get my free Policy Health Check?`}}},
+legacy:{grp:"Protection",min:5,title:"What would you leave behind?",hook:"For parents, business owners and seniors. See the gap your family would face.",
+ why:[["RM90b","in frozen inheritance assets in Malaysia, an estimate"],["Months","bank accounts can stay frozen after a death"],["Direct","insurance money can go straight to the people you name"]],
+ steps:[{t:"chips",k:"who",q:"I am a",opts:[["parent","Parent"],["biz","Business owner"],["senior","Senior (55+)"]],resets:["mon","yrs","lg"]},
+  {t:"num",k:"mon",q:s=>SETS[s.who].monq,unit:"rm",min:0,max:40000,step:100,def:s=>SETS[s.who].mon,pre:[2500,4000,6000,10000]},
+  {t:"chips",k:"yrs",q:"For how many years?",num:1,def:s=>SETS[s.who].yrs,opts:[[0,"0 years"],[3,"3 years"],[5,"5 years"],[10,"10 years"],[15,"15 years"],[20,"20 years"]],row:1},
+  {t:"tiles",k:"lg",q:"What would need to be paid or passed on",items:s=>SETS[s.who].items,tot:"Lump sums needed"},
+  {t:"num",k:"have",q:"Money your family gets from your life insurance",hint:"All plans, including work. Not sure? Put 0.",unit:"rm",min:0,max:5000000,step:10000,def:100000,pre:[0,100000,500000,1000000]},
+  {t:"num",k:"sav",q:"Savings and investments they could use",hint:"Cash, EPF, shares.",unit:"rm",min:0,max:5000000,step:1000,def:50000,pre:[10000,50000,200000,500000]}],
+ result(s){const S=SETS[s.who],lump=sum(on(s,"lg",S.items)),live=s.mon*12*s.yrs,need=lump+live,hv=s.have+s.sav;
+  const g=gapBar("What you would leave behind",need,[{label:"Life insurance",amt:s.have},{label:"Savings",amt:s.sav}],"What they need");
+  const L={parent:[`Your family needs <b>${fmt(live)}</b> just to live, before school fees and the house.`,"Your spouse would raise the kids <b>and</b> replace your pay."],
+   biz:["Banks and clients often deal with <b>you</b>, not the company.","Without a plan, family can inherit loans they <b>didn't sign</b>."],
+   senior:["Without a will or named nominee, <b>the law decides</b> who gets what.","Cash is easy to split fairly. <b>A house is not.</b>"]}[s.who];
+  return{pre:g.gap>0?"The people you love would be short":"You're covered, with extra of",big:fmt(g.gap>0?g.gap:hv-need),post:g.gap>0?`You have ${need?Math.round(hv/need*100):0}% of what they'd need.`:"Check again when life changes.",
+  vis:ring(need?hv/need:1,(need?Math.min(999,Math.round(hv/need*100)):100)+"%","of what your family would need is ready today.")+g.html,
+  lines:[...L,"Name a nominee on every policy. <b>It skips the wait.</b>"],
+  wa:`I did your 'What Would You Leave Behind?' check as a ${S.label}. ${g.gap>0?"My gap is "+fmt(g.gap)+".":"I have no gap today."} Can I get my free Policy Health Check?`}}},
+mistakes:{grp:"Insurance know-how",min:4,title:"10 insurance mistakes. How many have you made?",hook:"Tap through 10 cards. See your score.",
+ why:[["10","common mistakes, one tap each"],["1","hidden health fact can get a claim rejected"],["Yearly","is how often to review your plan"]],
+ steps:[{t:"cards",k:"a",q:"Have you done this?",opts:["I've done this","Not me"],items:[
+  {t:"Bought just because a friend sells it",p:"Buy because it fits you, not to help a friend."},{t:"Don't know what you're covered for",p:"Read the summary page."},{t:"Left health facts off the form",p:"This can get your claim rejected."},{t:"Rely only on work insurance",p:"It usually stops when you leave."},{t:"Waited too long to start",p:"It costs more as you age."},{t:"Picked only the cheapest plan",p:"Low limits mean you pay the rest."},{t:"Missed payments",p:"Your policy can stop. Use auto-pay."},{t:"Cancelled an old policy for a new one",p:"You can lose money and cover."},{t:"Never named a nominee",p:"Your family waits longer for the money."},{t:"Never reviewed your plan",p:"Your life changed. Has your plan?"}]},PAYQ,AGE70],
+ result(s){const did=s.a.filter(x=>x===0).length,t=by70(s);
+  return{pre:"Mistakes you've made",big:did+" of 10",post:did?"Each one can cost money or a claim.":"Great. Keep it up with a yearly review.",
+  vis:ring(did/10,did+"/10","mistakes ticked. Fewer is better.")+trio([["every year",s.pm*12],["next 10 years",s.pm*120],["by age 70",t]]),
+  lines:[`You'll pay about <b>${fmt(t)}</b> by 70. None of it should be wasted.`,did?"One mistake can mean a <b>rejected claim</b>.":"You avoid the common traps.","Fix one today: auto-pay, a nominee, or your summary page."],
+  wa:`I did your '10 Insurance Mistakes' check. I've made ${did} of 10. Can I get my free Policy Health Check?`}}},
+overpay:{grp:"Insurance know-how",min:3,title:"Are you overpaying for insurance?",hook:"5 quick questions. See your overpay risk.",
+ why:[["~10%","of income: a common guide for insurance"],["2 plans","for the same thing doesn't mean paid twice"],["3 yrs","since your last review? Time to check"]],
+ steps:[{t:"cards",k:"a",q:"Answer honestly",opts:["Yes","No","Not sure"],items:[
+  {t:"Do 2 of your policies pay for the same thing?",p:"Like a work medical card plus your own."},{t:"Has your life changed since you bought it?",p:"Marriage, a baby, a new loan or job."},{t:"Is there an add-on you don't understand?",p:"Add-ons cost extra every month."},{t:"Does insurance take over 15% of your pay?",p:"A common guide is around 10%."},{t:"Over 3 years since your last review?",p:"Plans and prices change."}]},PAYQ,AGE70],
+ result(s){const P=[2,0,1],r=s.a.reduce((t,x)=>t+(x===null?0:P[x]),0),lv=r>=6?"High":r>=3?"Medium":"Low",t=by70(s);
+  return{pre:"Your overpay risk",big:lv,post:lv==="High"?"You may pay for cover you don't need, or miss cover you do.":lv==="Medium"?"A few things need a closer look.":"Good. Keep checking once a year.",
+  vis:gauge(r/10)+trio([["10% each year",s.pm*12*.1],["10% over 10 years",s.pm*120*.1],["10% by age 70",t*.1]]),
+  lines:[`If even 10% isn't needed, you lose <b>${fmt(t*.1)}</b> by 70.`,`You'll pay about <b>${fmt(t)}</b> by 70 in total.`,"<b>Don't cancel anything</b> before a review. New cover can cost more."],
+  wa:`I did your 'Are You Overpaying for Insurance?' check. My overpay risk is ${lv}. Can I get my free Policy Health Check?`}}},
+truths:{grp:"Insurance know-how",min:4,title:"8 insurance truths. How many do you know?",hook:"The honest stuff, in plain words.",
+ why:[["8","truths every policyholder should hear"],["15 days","free-look on most new policies"],["Not fixed","investment-linked fund values can fall"]],
+ steps:[{t:"cards",k:"a",q:"Did you know?",opts:["I knew this","I didn't know"],items:[
+  {t:"Your monthly payment can go up",p:"Medical plans often cost more as you age."},{t:"Investment-linked plans aren't guaranteed",p:"If the fund drops, you may pay more."},{t:"Cover may not start on day one",p:"Some illnesses have a waiting period."},{t:"Old health problems may not be covered",p:"Always tell the full truth on the form."},{t:"Limits matter more than the name",p:"Check room and yearly limits."},{t:"Work insurance ends when you leave",p:"Usually on your last day."},{t:"Cancelling early can lose money",p:"Early years may return little or nothing."},{t:"You can change your mind",p:"Most new policies have a 15-day free-look."}]},PAYQ,AGE70],
+ result(s){const miss=s.a.filter(x=>x===1).length,knew=s.a.filter(x=>x===0).length,t=by70(s);
+  return{pre:"Truths you knew",big:knew+" of 8",post:miss?`${miss} surprise${miss>1?"s":""}. Each is a risk to your money or claim.`:"Well done. You know your policy well.",
+  vis:ring(knew/8,knew+"/8","truths you already knew.")+trio([["every year",s.pm*12],["next 10 years",s.pm*120],["by age 70",t]]),
+  lines:[`That's <b>${fmt(t)}</b> by 70. It must work when you need it.`,miss?`Any of your <b>${miss}</b> surprises could leave you paying a bill yourself.`:"Keep a yearly check.","10-min check: your payment, limits, fund statement, nominee."],
+  wa:`I did your '8 Insurance Truths' check. I knew ${knew} of 8. Can I get my free Policy Health Check?`}}}
+};
+const ORDER=["leak","pay","hospital","legacy","retire","mistakes","overpay","truths"];
+
+/* ---------- home ---------- */
+$("homeart").innerHTML=ART.home;
+const G={};ORDER.forEach(id=>(G[M[id].grp]=G[M[id].grp]||[]).push(id));
+$("groups").innerHTML=Object.keys(G).map(g=>`<div class="grp">${g}</div><div class="grid">${G[g].map(id=>{const m=M[id];return `<a class="mc" href="#${id}"><div class="mart">${ART[id]}</div><div class="mtx"><small>${m.min} min · free</small><h3>${m.title}</h3><p>${m.hook}</p><span class="go">Start check →</span></div></a>`}).join("")}</div>`).join("");
+
+/* ---------- flow ---------- */
+let cur=null,s={},F=[],i=-1,name="";
+const items=st=>typeof st.items==="function"?st.items(s):st.items;
+function expand(m){const o=[];m.steps.forEach(st=>{if(st.t==="cards")st.items.forEach((it,j)=>o.push({t:"card",k:st.k,j,n:st.items.length,it,q:st.q,opts:st.opts}));else o.push(st)});return o}
+function init(st){
+  if(st.t==="tiles"){if(!s[st.k]){const o={};items(st).forEach(x=>o[x.k]={on:typeof x.on==="function"?!!x.on(s):!!x.on,amt:x.amt});s[st.k]=o}}
+  else if(st.t==="card"){if(!s[st.k])s[st.k]=new Array(st.n).fill(null)}
+  else if(s[st.k]===undefined)s[st.k]=typeof st.def==="function"?st.def(s):st.def!==undefined?st.def:st.opts?st.opts[0][0]:0;
+}
+function open(id){window.lt&&lt("check_start",id);cur=id;s={};F=expand(M[id]);i=-1;$("home").hidden=true;$("flowv").hidden=false;$("fart").innerHTML=ART[id];render()}
+function home(){cur=null;$("flowv").hidden=true;$("home").hidden=false}
+function route(){const h=location.hash.slice(1);if(M[h])open(h);else{home();if(h&&h!=="all"){const e=document.getElementById(h);if(e)e.scrollIntoView()}else window.scrollTo(0,0)}}
+function stepHTML(st){
+  const q=typeof st.q==="function"?st.q(s):st.q;
+  if(st.t==="num"){const v=s[st.k],rm=st.unit==="rm";
+    return `<h2>${q}</h2>${st.hint?`<p class="hint">${st.hint}</p>`:""}<div class="numbox">${rm?"<span>RM</span>":""}<input id="nv" inputmode="numeric" aria-label="${esc(q)}" value="${rm?Math.round(v).toLocaleString("en-MY"):v}">${rm?"":"<span>years</span>"}</div>
+    <input type="range" id="nr" aria-label="${esc(q)}" min="${st.min}" max="${st.max}" step="${st.step}" value="${Math.min(st.max,Math.max(st.min,v))}">
+    ${st.pre?`<div class="chips">${st.pre.map(p=>`<button class="chip${p===v?" on":""}" data-p="${p}">${fmt(p)}</button>`).join("")}</div>`:""}`}
+  if(st.t==="chips")return `<h2>${q}</h2><div class="chips${st.row?"":" big"}">${st.opts.map(([v,t])=>`<button class="chip${s[st.k]===v?" on":""}" data-v="${v}">${t}</button>`).join("")}</div>`;
+  if(st.t==="tiles"){const S=s[st.k];return `<h2>${q}</h2>${st.hint?`<p class="hint">${st.hint}</p>`:""}<div class="tiles">${items(st).map(x=>`<div class="tile${S[x.k].on?" on":""}" id="tl-${x.k}"><button class="tg" data-k="${x.k}" aria-pressed="${S[x.k].on}">${x.name}</button><label class="amt"><span>RM</span><input inputmode="numeric" data-a="${x.k}" value="${S[x.k].amt}" aria-label="${esc(x.name)} amount"></label></div>`).join("")}</div><div class="tot"><span>${st.tot}</span><b id="tt">RM0</b></div>`}
+  const a=s[st.k][st.j];
+  return `<h2>${st.q}</h2><div class="qcard"><div class="qn">${st.j+1} of ${st.n}</div><h3 style="font-size:22px">${st.it.t}</h3><p>${st.it.p}</p><div class="opts">${st.opts.map((o,x)=>`<button class="opt${a===x?" on":""}" data-x="${x}">${o}</button>`).join("")}</div></div>`;
+}
+function waHref(r){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Levi"+(name?", I'm "+name:"")+"! "+r.wa)}
+let R=null;
+function render(){
+  const m=M[cur],n=F.length,g=$("stage");
+  $("prog").style.width=(i<0?0:Math.min(1,(i+1)/(n+1))*100)+"%";
+  if(i<0){g.innerHTML=`<span class="tag">${m.grp} · ${m.min} min · free</span><h1>${m.title}</h1><p class="lead">${m.hook}</p>
+    <div class="why">${m.why.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("")}</div>
+    <div class="nav"><a class="ghost" href="#all">All checks</a><button class="btn" id="go">Start my check →</button></div>`}
+  else if(i<n){const st=F[i];init(st);
+    g.innerHTML=`<div class="qhead">Step ${i+1} of ${n}</div>${stepHTML(st)}<div class="nav"><button class="ghost" id="bk">← Back</button>${st.t==="chips"||st.t==="card"?"":'<button class="btn" id="nx">Next →</button>'}</div>`}
+  else{F.forEach(init);R=m.result(s);window.lt&&lt("check_done",cur);
+    g.innerHTML=`<div class="res"><div class="bn"><div class="a">${R.pre}</div><div class="n">${R.big}</div><div class="c">${R.post}</div></div>${R.vis}<ul class="lines">${R.lines.map(l=>`<li>${l}</li>`).join("")}</ul>${R.small?`<p class="small">${R.small}</p>`:""}</div>
+    <div class="cta"><h3>${m.cta||"Get a free Policy Health Check"}</h3><p>Send me your result. 15 minutes, simple words, no cost, no pressure.</p>
+    <label class="nm">Your first name<input id="who" autocomplete="given-name" placeholder="First name" value="${esc(name)}"></label>
+    <a class="wa big" id="send" href="${waHref(R)}" target="_blank" rel="noopener">${WAICON}WhatsApp my result</a>
+    <p class="tiny">I reply to every message myself. Your result stays private.</p></div>
+    <div class="more"><b>Try another check</b><div class="chips">${ORDER.filter(x=>x!==cur).map(x=>`<a class="chip" href="#${x}">${M[x].title}</a>`).join("")}</div></div>
+    <div class="nav"><button class="ghost" id="bk">← Change my answers</button><a class="ghost" href="#all">All checks</a></div>
+    <p class="fine" style="margin-bottom:0">For general learning only. Not a recommendation to buy, change or cancel any product. All amounts are estimates. Prepared by Levi Yudharaj.</p>`;
+    animate(g)}
+  g.classList.remove("in");void g.offsetWidth;g.classList.add("in");
+  bind();
+  const top=$("flowv").getBoundingClientRect().top+scrollY-62;if(scrollY>top)window.scrollTo({top,behavior:RMO?"auto":"smooth"});
+}
+function next(){i++;render()}
+function back(){i--;render()}
+function bind(){
+  const st=F[i],q=id=>$(id);
+  if(q("go"))q("go").onclick=next;
+  if(q("bk"))q("bk").onclick=back;
+  if(q("nx"))q("nx").onclick=()=>{if(st&&st.t==="num"&&st.unit==="age")s[st.k]=Math.min(st.max,Math.max(st.min,s[st.k]));next()};
+  if(q("who"))q("who").oninput=e=>{name=e.target.value.trim().slice(0,40);q("send").href=waHref(R)};
+  if(!st||i>=F.length)return;
+  if(st.t==="num"){const nv=q("nv"),nr=q("nr"),rm=st.unit==="rm";
+    const set=(v,from)=>{s[st.k]=v;if(from!=="nv")nv.value=rm?Math.round(v).toLocaleString("en-MY"):v;if(from!=="nr")nr.value=Math.min(st.max,Math.max(st.min,v));$("stage").querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",+b.dataset.p===v))};
+    nv.oninput=()=>set(pn(nv.value),"nv");nr.oninput=()=>set(+nr.value,"nr");
+    nv.onkeydown=e=>{if(e.key==="Enter")q("nx").click()};
+    $("stage").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>set(+b.dataset.p));}
+  if(st.t==="chips")$("stage").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=st.num?+b.dataset.v:b.dataset.v;if(s[st.k]!==v&&st.resets)st.resets.forEach(k=>delete s[k]);s[st.k]=v;b.classList.add("on");setTimeout(next,220)});
+  if(st.t==="tiles"){const S=s[st.k];const tot=()=>q("tt").textContent=fmt(Object.values(S).reduce((t,x)=>t+(x.on?x.amt:0),0));
+    $("stage").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const x=S[b.dataset.k];x.on=!x.on;b.setAttribute("aria-pressed",x.on);q("tl-"+b.dataset.k).classList.toggle("on",x.on);tot()});
+    $("stage").querySelectorAll("[data-a]").forEach(inp=>inp.oninput=()=>{const x=S[inp.dataset.a];x.amt=pn(inp.value);if(!x.on){x.on=true;q("tl-"+inp.dataset.a).classList.add("on")}tot()});
+    tot()}
+  if(st.t==="card")$("stage").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{s[st.k][st.j]=+b.dataset.x;b.classList.add("on");setTimeout(next,240)});
+}
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>

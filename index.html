@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2312b39a%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2728%27 fill=%27%23071312%27 text-anchor=%27middle%27%3ELY%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levi Yudharaj · 15-Minute Policy Health Check</title>
+<meta name="description" content="See exactly where your money is safe, and where it isn't, in 15 minutes. Free Policy Health Check and 5-minute money checks for families in Malaysia.">
+<meta property="og:title" content="See exactly where your money is safe, and where it isn't, in 15 minutes.">
+<meta property="og:description" content="Free 15-minute Policy Health Check. No hard selling. No jargon.">
+<meta name="theme-color" content="#071312">
+<!-- TRACKING: paste your Meta Pixel and Google Analytics code here once you have them. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE bold and simple, a real person behind it
+   IDEA StarThink's dark, numbered sections + Aaron's single clear column
+   PICTURE before/after comparison and counting numbers, not illustrations
+   COLOUR near-black teal ground, mint accent, gold highlight, WhatsApp green
+   TYPE Archivo (bold uppercase labels, headings) + Inter (body)
+   LAYOUT one column on phones; two columns only where it helps on desktop */
+:root{--bg:#050e0d;--bg2:#0a1716;--card:#0e1e1c;--line:rgba(217,181,107,.16);--ink:#f4efe4;--mut:#a9b8b3;--mint:#4fd6bb;--gold:#d9b56b;--gold2:#f3dca4;--red:#ff8a7a;--wa:#1fae5b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(36px,8.5vw,68px);font-weight:900;text-transform:uppercase}
+h2{font-size:clamp(28px,6vw,44px);font-weight:800;text-transform:uppercase}
+h3{font-size:19px;font-weight:700}
+a{color:var(--mint)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.num{font-family:Archivo,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--mint);margin:0 0 12px;text-transform:uppercase}
+.sub{color:var(--mut);font-size:17px;margin:14px 0 0;max-width:620px}
+.hl,.gold{background:linear-gradient(100deg,var(--gold2),var(--gold) 40%,#b8893d 60%,var(--gold2));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.12em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 24px;border-radius:14px;font-family:Archivo,sans-serif;font-weight:800;font-size:16px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#18934c}
+.btn-o{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-o:hover{border-color:var(--mint)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+
+/* bullets */
+.ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.ul li{position:relative;padding-left:32px;font-size:16px}
+.ul li::before{position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.ok li::before{content:"✓";background:rgba(47,211,181,.15);color:var(--mint)}
+.no li::before{content:"✕";background:rgba(255,122,107,.15);color:var(--red)}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(7,19,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.logo{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.18em;font-size:14px;color:var(--ink);text-decoration:none;text-transform:uppercase}
+.logo span{color:var(--mint)}
+.top .btn{min-height:42px;padding:8px 16px;font-size:13px;border-radius:10px}
+
+/* hero */
+.hero{padding:40px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-200px;background:radial-gradient(circle,rgba(47,211,181,.18),transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:Archivo,sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--wa);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,174,91,.6)}70%{box-shadow:0 0 0 9px rgba(31,174,91,0)}100%{box-shadow:0 0 0 0 rgba(31,174,91,0)}}
+.ctas{display:grid;gap:12px;margin-top:26px;max-width:440px}
+.cred{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cred span{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:14px 0}
+.mq div{display:flex;gap:36px;width:max-content;animation:mq 30s linear infinite;font-family:Archivo,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--mut)}
+.mq span::before{content:"− ";color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* cards */
+.grid{display:grid;gap:14px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pain{display:flex;gap:14px;align-items:flex-start}
+.pain b{font-family:Archivo,sans-serif;font-size:24px;color:var(--mint);line-height:1;flex:none;width:34px}
+.pain p{margin:0;color:var(--mut)}.pain strong{color:var(--ink);display:block}
+.ba .card h3{font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.before{border-color:rgba(255,122,107,.35)}.before h3{color:var(--red)}
+.after{border-color:rgba(47,211,181,.5);background:linear-gradient(160deg,#123b35,#122826)}.after h3{color:var(--mint)}
+
+/* checks carousel */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.ck{scroll-snap-align:start;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.ck small{font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.ck p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.ck em{font-style:normal;font-weight:700;color:var(--mint)}
+.ck:hover{border-color:var(--mint)}
+.swipe{font-size:13px;color:var(--mut);margin:10px 0 0}
+
+/* steps */
+.step{display:flex;gap:16px}
+.step b{font-family:Archivo,sans-serif;font-size:44px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--mint);flex:none;width:54px}
+.step p{margin:6px 0 0;color:var(--mut)}
+
+/* about */
+.me{display:grid;gap:22px;margin-top:28px}
+.photo{width:120px;height:120px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-family:Archivo,sans-serif;font-size:36px;font-weight:900;color:var(--mint);position:relative;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 16px;font-size:18px;font-weight:600;margin:18px 0 0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.stat{text-align:center;padding:18px 8px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:clamp(28px,7vw,46px);font-weight:900;color:var(--mint);line-height:1}
+.stat span{font-size:13px;color:var(--mut)}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mint);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--mut)}
+
+/* final cta */
+.final{background:linear-gradient(160deg,#0f3b35,#0b1f1d);border:1px solid rgba(47,211,181,.35);border-radius:22px;padding:28px 22px;margin-top:8px}
+.final label{display:block;font-weight:700;font-size:14px;margin-top:18px}
+.final input{width:100%;margin-top:6px;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#071312}
+.final .btn{width:100%;margin-top:20px}
+.small{font-size:13px;color:var(--mut);margin:12px 0 0}
+
+footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--mut);font-size:13px}
+footer a{color:var(--ink)}
+
+.float{position:fixed;right:16px;bottom:16px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.float svg{width:28px;height:28px;fill:#fff}
+
+/* gentle motion: fade up only */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+
+/* premium layer */
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(217,181,107,.08),transparent 60%),var(--bg)}
+.num{color:var(--gold)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#b8893d);color:#1a1307;box-shadow:0 10px 30px rgba(217,181,107,.25),inset 0 1px 0 rgba(255,255,255,.5);position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:glint 5s ease-in-out infinite}
+@keyframes glint{0%,65%{left:-70%}100%{left:140%}}
+.btn-o{border-color:rgba(217,181,107,.35)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.ck:hover{border-color:var(--gold);transform:translateY(-3px)}.ck{transition:transform .3s,border-color .3s}
+.ck small{color:var(--gold)}.ck em{color:var(--gold2)}
+.step b{-webkit-text-stroke:1.5px var(--gold)}
+.stat b{color:var(--gold2)}
+.after{background:linear-gradient(160deg,rgba(79,214,187,.12),rgba(255,255,255,.01));border-color:rgba(79,214,187,.35)}
+.logo span{color:var(--gold)}
+.mq span::before{color:var(--gold)}
+summary::after{color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1307}
+.quote{border-left-color:var(--gold);font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:22px;line-height:1.35}
+.final{position:relative;isolation:isolate;background:linear-gradient(160deg,#10201e,#08120f);border:0}
+.final::before{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(130deg,rgba(243,220,164,.8),rgba(217,181,107,.1) 40%,rgba(79,214,187,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1}
+/* hero */
+.hero{padding:44px 0 60px}
+.hero::before{display:none}
+.orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.o1{width:480px;height:480px;right:-160px;top:-160px;background:radial-gradient(circle,rgba(217,181,107,.22),transparent 65%);animation:orb 14s ease-in-out infinite}
+.o2{width:420px;height:420px;left:-200px;bottom:-200px;background:radial-gradient(circle,rgba(79,214,187,.16),transparent 65%);animation:orb 18s ease-in-out infinite reverse}
+@keyframes orb{50%{transform:translate(-50px,40px) scale(1.12)}}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(217,181,107,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(217,181,107,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 70% 0%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 0%,#000 20%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.kick{font-family:Archivo,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--mut);margin:0 0 14px}
+.rotw{display:inline-grid;vertical-align:bottom;color:var(--gold2)}
+.rotw>span{grid-area:1/1;opacity:0;transform:translateY(70%);animation:rw 10s infinite;white-space:nowrap}
+.rotw>span:nth-child(2){animation-delay:2.5s}.rotw>span:nth-child(3){animation-delay:5s}.rotw>span:nth-child(4){animation-delay:7.5s}
+@keyframes rw{0%{opacity:0;transform:translateY(70%)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-70%)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero h1{font-size:clamp(34px,8vw,64px)}
+.hero h1 em{display:inline-block;padding:.06em .14em .2em .04em;margin:-.06em -.1em -.2em 0;line-height:1.15}
+.ivp2{color:var(--mut);font-size:18px;margin:18px 0 0;max-width:600px}.ivp2 b{color:var(--ink)}
+.proofline{margin:22px 0 0;font-size:14px;color:var(--mut);max-width:560px}
+.proofline span{display:inline-block;font-family:Archivo,sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1a1307;background:var(--gold);border-radius:6px;padding:2px 8px;margin-right:8px}
+/* hero entrance */
+.hero .badge,.hero .kick,.hero h1,.hero .ivp2,.hero .ul,.hero .ctas,.hero .proofline,.hero .x{animation:enter .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hero .kick{animation-delay:.08s}.hero h1{animation-delay:.16s}.hero .ivp2{animation-delay:.28s}.hero .ul{animation-delay:.38s}.hero .ctas{animation-delay:.48s}.hero .proofline{animation-delay:.58s}.hero .cred{animation-delay:.66s}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.rotw>span{opacity:0}.rotw>span:first-child{opacity:1;transform:none}}
+/* desktop */
+@media (min-width:760px){
+ .hero{padding:80px 0 90px}
+ .ctas{grid-template-columns:auto auto;max-width:none;justify-content:start}
+ .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ba{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:28px 0 0;padding:0}
+ .swipe{display:none}
+ .me{grid-template-columns:160px minmax(0,1fr);align-items:start}
+ .photo{width:160px;height:160px}
+ .final{padding:40px}
+ .sec{padding:90px 0}
+}
+</style>
+<script src="config.js"></script>
+<script src="track.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Levi <span>Yudharaj</span></a>
+    <a class="btn btn-wa wa-link" data-track="header" data-msg="Hi Levi! I'd like my FREE 15-minute Policy Health Check." href="https://wa.me/60126914920">WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="gridbg"></div>
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span>Open for Health Checks this week</div>
+    <p class="kick">I help
+      <span class="rotw" aria-hidden="true"><span>working families</span><span>business owners</span><span>young professionals</span><span>parents</span></span><span class="sr">working families, business owners, young professionals and parents</span> in Malaysia</p>
+    <h1>Keep <em class="serif gold">every ringgit</em> you've saved, even when illness or an accident hits.</h1>
+    <p class="ivp2">All it takes is <b>one free 15-minute Health Check</b> to find where your money is exposed, and how to close the gap.</p>
+    <ul class="ul ok">
+      <li>No hard selling</li>
+      <li>No jargon, just plain words</li>
+      <li>No paying for cover you don't need</li>
+    </ul>
+    <div class="ctas">
+      <a class="btn btn-gold wa-link" data-track="hero: free Health Check" data-msg="Hi Levi! I'd like my FREE 15-minute Policy Health Check." href="https://wa.me/60126914920"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Get my free Health Check</a>
+      <a class="btn btn-o" href="#checks">Try a 5-min check first</a>
+    </div>
+    <p class="proofline"><span>Client story</span>One of my clients [ADD A REAL RESULT, e.g. "found RM180 a month in overlapping cover"].</p>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div><span>Food delivery</span><span>Late fees</span><span>Unused apps</span><span>Hospital deposit</span><span>Buy now, pay later</span><span>Card interest</span><span>Impulse buys</span><span>Food delivery</span><span>Late fees</span><span>Unused apps</span><span>Hospital deposit</span><span>Buy now, pay later</span><span>Card interest</span><span>Impulse buys</span></div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="num">01 / Sound familiar?</p>
+    <h2 class="rv">Most people only check their cover when they claim</h2>
+    <div class="grid">
+      <div class="card pain rv"><b>01</b><p><strong>"I have insurance... I think?"</strong>You pay monthly but aren't sure what it covers.</p></div>
+      <div class="card pain rv"><b>02</b><p><strong>"My company card covers me."</strong>Until you change jobs, get retrenched or retire.</p></div>
+      <div class="card pain rv"><b>03</b><p><strong>"Agents just want to sell me something."</strong>So you avoid the topic completely.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="num">02 / The difference 15 minutes makes</p>
+    <h2 class="rv">Before vs after your <span class="hl">Health Check</span></h2>
+    <div class="grid ba">
+      <div class="card before rv"><h3>Before</h3>
+        <ul class="ul no"><li>Not sure what your policies cover</li><li>Maybe paying twice for the same thing</li><li>One hospital bill could drain your savings</li><li>Family unsure what happens if you're gone</li></ul></div>
+      <div class="card after rv"><h3>After</h3>
+        <ul class="ul ok"><li>Know exactly what you're covered for</li><li>Overlaps found, so no wasted money</li><li>Your biggest gap, in one clear number</li><li>A simple next step, or peace of mind</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="checks">
+  <div class="wrap">
+    <p class="num">03 / Free 5-minute checks</p>
+    <h2 class="rv">Find your gap on your own first</h2>
+    <div class="rail">
+      <a class="card ck" href="checks.html#leak"><small>3 min · Money</small><h3>Is your money leaking?</h3><p>Find the small spends that quietly eat your pay.</p><em>Start →</em></a>
+      <a class="card ck" href="checks.html#hospital"><small>4 min · Medical</small><h3>Could one hospital bill wipe you out?</h3><p>5 common hospital stays vs your savings.</p><em>Start →</em></a>
+      <a class="card ck" href="checks.html#pay"><small>5 min · Income</small><h3>What if your pay stopped?</h3><p>How many months your savings would last.</p><em>Start →</em></a>
+    </div>
+    <p class="swipe">Swipe for more →</p>
+    <p style="margin:16px 0 0"><a href="checks.html" style="font-weight:700">See all 8 free checks →</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="num">04 / How it works</p>
+    <h2 class="rv">3 simple steps</h2>
+    <div class="grid g3">
+      <div class="step rv"><b>1</b><div><h3>Message me</h3><p>One tap on WhatsApp. I reply myself.</p></div></div>
+      <div class="step rv"><b>2</b><div><h3>15-minute check</h3><p>Online or face to face. Bring your policies.</p></div></div>
+      <div class="step rv"><b>3</b><div><h3>You decide</h3><p>A plan only if it fits. No pressure, ever.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="num">05 / Why me</p>
+    <h2 class="rv">A real person, not a sales script</h2>
+    <div class="me">
+      <div class="photo rv">LY<img src="images/levi.jpg" alt="Levi Yudharaj" onerror="this.remove()"></div>
+      <div class="rv">
+        <p style="margin:0;font-size:17px">Hi, I'm Levi, a Wealth Planner with Ivoyne Ong &amp; Associates. [ADD 1 SENTENCE: why you do this work.]</p>
+        <ul class="ul ok">
+          <li>I listen first, then explain in plain words</li>
+          <li>I reply to every message myself</li>
+          <li>I'll tell you when you don't need something</li>
+          <li>Free review every year as your life changes</li>
+        </ul>
+        <p class="quote">"My job isn't to sell you a policy. It's to help you see clearly, and choose what's right for your family."</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="card stat rv"><b data-n="8">8</b><span>free money checks</span></div>
+      <div class="card stat rv"><b data-n="15" data-u="min">15min</b><span>Health Check</span></div>
+      <div class="card stat rv"><b data-n="0" data-p="RM">RM0</b><span>cost to you</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="num">06 / FAQ</p>
+    <h2 class="rv">Questions you'd ask a friend</h2>
+    <div style="margin-top:22px">
+      <details><summary>Is it really free?</summary><p>Yes. 15 minutes, online or face to face, no cost and no obligation.</p></details>
+      <details><summary>Will you push me to buy?</summary><p>No. I show you your gaps and options. Sometimes the answer is "you're fine".</p></details>
+      <details><summary>I already have insurance. Is this for me?</summary><p>Yes, that's who it helps most. Many people pay for overlap or miss a big gap.</p></details>
+      <details><summary>Should I cancel my old policy for a new one?</summary><p>Never before a review. You could lose cover or money.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="wrap">
+    <p class="num">07 / Let's talk</p>
+    <div class="final rv">
+      <h2>Book your free <span class="hl">15-minute</span> Health Check</h2>
+      <p class="sub">Pick what you need. WhatsApp opens with your message ready.</p>
+      <label for="nm">Your first name</label>
+      <input id="nm" autocomplete="given-name" placeholder="First name">
+      <label>I want help with</label>
+      <div class="chips" id="tp"></div>
+      <label>Best time to chat</label>
+      <div class="chips" id="tm"></div>
+      <a class="btn btn-gold" id="send" data-track="booking form" href="https://wa.me/60126914920" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <p class="small">I reply personally. Your details stay private.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><b style="color:var(--ink)">Levi Yudharaj</b> · Wealth Planner · Ivoyne Ong &amp; Associates</p>
+    <p><a class="wa-link" data-msg="Hi Levi!" href="https://wa.me/60126914920">WhatsApp +60 12-691 4920</a> · <a href="https://instagram.com/leviistephen">Instagram @leviistephen</a></p>
+    <p>For general information only. Not a recommendation to buy, change or cancel any product. Please read your policy documents for full terms. This site counts anonymous visits and button taps to improve it; no names or numbers are stored. © <span id="yr">2026</span> Levi Yudharaj</p>
+  </div>
+</footer>
+
+<a class="float wa-link" data-track="floating button" data-msg="Hi Levi! I found your website." href="https://wa.me/60126914920" aria-label="Chat with Levi on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
+
+<script>
+{
+const WA="60126914920",$=id=>document.getElementById(id);
+const wa=m=>"https://wa.me/"+WA+"?text="+encodeURIComponent(m);
+const src=(()=>{try{const p=new URLSearchParams(location.search);return p.get("utm_source")||p.get("src")||""}catch(e){return ""}})();
+const tag=src?" (via "+src+")":"";
+document.querySelectorAll(".wa-link").forEach(a=>{a.href=wa(a.dataset.msg+tag);a.target="_blank";a.rel="noopener"});
+$("yr").textContent=new Date().getFullYear();
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* fade-up reveal */
+if("IntersectionObserver" in window&&!RM){
+  document.documentElement.classList.add("js");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+"ms";io.observe(el)});
+  /* count-up */
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,u=el.dataset.u||"",p=el.dataset.p||"";if(!n)return;
+    const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1000);el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)))+u;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+  document.querySelectorAll("[data-n]").forEach(el=>cio.observe(el));
+}
+
+/* booking form */
+const S={topics:["Policy review"],time:"Evening"};
+const TOP=["Policy review","Medical card","Critical illness","Life and family","Retirement"],TIM=["Morning","Afternoon","Evening","Weekend"];
+function upd(){const n=$("nm").value.trim().slice(0,40);
+  $("send").href=wa("Hi Levi"+(n?", I'm "+n:"")+"! I'd like a free Policy Health Check. I want help with: "+(S.topics.join(", ")||"a general review")+". Best time to chat: "+S.time+"."+tag)}
+function chips(){
+  $("tp").innerHTML=TOP.map(t=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${S.topics.includes(t)}">${t}</button>`).join("");
+  $("tm").innerHTML=TIM.map(t=>`<button type="button" class="chip" data-m="${t}" aria-pressed="${S.time===t}">${t}</button>`).join("");
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.topics=S.topics.includes(t)?S.topics.filter(x=>x!==t):S.topics.concat(t);chips()});
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.time=b.dataset.m;chips()});
+  upd();
+}
+$("nm").addEventListener("input",upd);
+chips();
+}
+</script>
+</body>
+</html>

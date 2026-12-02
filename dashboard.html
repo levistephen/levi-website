@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lead Dashboard · Levi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+/* VOICE work: a private daily scorecard
+   IDEA a trading-desk style scorecard of visitors and leads by date
+   PICTURE daily columns of visitors with gold lead markers, finding as title
+   COLOUR same dark green-black and champagne gold as the site
+   TYPE Archivo numbers and labels, Inter body
+   LAYOUT KPI row, main chart, then sources / buttons / checks / daily table / recent leads */
+:root{--bg:#050e0d;--card:#0e1e1c;--line:rgba(217,181,107,.16);--ink:#f4efe4;--mut:#a9b8b3;--gold:#d9b56b;--gold2:#f3dca4;--mint:#4fd6bb;--red:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1000px 500px at 90% -10%,rgba(217,181,107,.08),transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(24px,5vw,34px);font-weight:900}
+h2{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.wrap{max-width:1160px;margin:0 auto;padding:20px 16px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+button,.btnl{font:inherit;font-weight:700;font-size:14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 14px;min-height:42px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#1a1307;border-color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.demo{background:rgba(217,181,107,.12);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px;color:var(--gold2)}
+.err{background:rgba(255,138,122,.12);border:1px solid rgba(255,138,122,.4);border-radius:12px;padding:10px 14px;margin-bottom:16px;color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:16px;padding:16px}
+.k span{display:block;font-size:13px;color:var(--mut)}
+.k b{display:block;font-family:Archivo,sans-serif;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.k.lead b{color:var(--gold2)}
+.k small{font-size:12px;font-weight:600}
+.up{color:var(--mint)}.down{color:var(--red)}
+.main{margin-top:12px}
+.fig{position:relative;height:280px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.g2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tr{grid-column:1/-1;height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:-4px}
+.row .tr i{display:block;height:100%;border-radius:9px;background:var(--gold)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--mut);font-size:14px;margin-top:10px}
+.scroll{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+th,td{padding:9px 10px;border-bottom:1px solid rgba(217,181,107,.1);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.l{color:var(--gold2);font-weight:700}
+.g3{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.gate{max-width:420px;margin:12vh auto 0}
+.gate input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:14px 0 10px}
+.gate button{width:100%;background:var(--gold);color:#1a1307;border-color:var(--gold)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .k:last-child{grid-column:1/-1}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="gate" id="gate" hidden>
+    <h1>Lead dashboard</h1>
+    <p class="sub">Enter your secret key (the one you set in Code.gs). It is saved on this device only.</p>
+    <form id="gf"><label for="key" class="sub">Secret key</label><input id="key" type="password" autocomplete="current-password"><button type="submit">Open dashboard</button></form>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="bar">
+      <div><h1 id="title">Your leads</h1><p class="sub" id="upd">Loading…</p></div>
+      <div class="chips" id="range" role="group" aria-label="Date range">
+        <button data-d="7">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90">90 days</button>
+        <button id="refresh" type="button">Refresh</button><button id="out" type="button">Log out</button>
+      </div>
+    </div>
+    <div id="msg"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card main">
+      <h2>Visitors and leads by day</h2>
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Daily visitors and leads"></svg></div>
+      <div class="leg"><span><i style="background:rgba(79,214,187,.45)"></i>Visitors</span><span><i style="background:#f3dca4"></i>Leads (WhatsApp taps)</span></div>
+    </div>
+    <div class="g2">
+      <div class="card"><h2>Leads by source</h2><div id="src"></div></div>
+      <div class="card"><h2>Leads by button</h2><div id="btn"></div></div>
+      <div class="card"><h2>Checks finished</h2><div id="chk"></div></div>
+    </div>
+    <div class="g3">
+      <div class="card"><div class="bar" style="margin:0"><h2>Day by day</h2><button id="csv" type="button">Copy as CSV</button></div><div class="scroll"><table><thead><tr><th>Date</th><th>Visitors</th><th>Views</th><th>Checks done</th><th>Leads</th><th>Lead rate</th></tr></thead><tbody id="tbl"></tbody></table></div></div>
+      <div class="card"><h2>Latest leads</h2><div class="scroll"><table style="min-width:340px"><thead><tr><th>When</th><th>Button</th><th>Source</th></tr></thead><tbody id="rec"></tbody></table></div><p class="sub" style="font-size:12px;margin-top:10px">A lead = someone tapped a WhatsApp button. Match them to your WhatsApp chats by time.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N=v=>Math.round(v).toLocaleString("en-MY");
+const EP=(window.LEVI_CFG||{}).endpoint||"";
+const DEMO=!EP;
+let days=30,data=null;
+const store={get(){try{return localStorage.getItem("lv_key")||""}catch(e){return ""}},set(v){try{localStorage.setItem("lv_key",v)}catch(e){}},clear(){try{localStorage.removeItem("lv_key")}catch(e){}}};
+
+function demo(n){
+  let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const out=[],src={ig:{v:0,wa:0},tiktok:{v:0,wa:0},clinic:{v:0,wa:0},direct:{v:0,wa:0},threads:{v:0,wa:0}},btn={},chk={},rec=[];
+  const B=["hero: free Health Check","booking form","floating button","result:hospital","result:leak","result:pay"],C=["leak","hospital","pay","legacy","retire","mistakes","overpay","truths"],S=Object.keys(src);
+  for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=d.toISOString().slice(0,10),trend=1+((n-i)/n)*.8,w=(d.getDay()===0||d.getDay()===6)?1.3:1;
+    const vis=Math.round((18+r()*22)*trend*w),views=Math.round(vis*(1.6+r()*.6)),starts=Math.round(vis*(.35+r()*.15)),done=Math.round(starts*(.6+r()*.2)),wa=Math.round(vis*(.04+r()*.05));
+    out.push({date:k,views,visitors:vis,wa,starts,done});
+    for(let j=0;j<vis;j++){const x=S[Math.floor(r()*r()*S.length)];src[x].v++}
+    for(let j=0;j<wa;j++){const x=S[Math.floor(r()*r()*S.length)],b=B[Math.floor(r()*B.length)];src[x].wa++;btn[b]=(btn[b]||0)+1;rec.push([k+" "+String(9+Math.floor(r()*12)).padStart(2,"0")+":"+String(Math.floor(r()*60)).padStart(2,"0"),b,x,r()>.3?"mobile":"desktop"])}
+    for(let j=0;j<done;j++){const c=C[Math.floor(r()*r()*C.length)];chk[c]=chk[c]||{s:0,d:0};chk[c].d++;chk[c].s++}
+  }
+  return {days:out,sources:src,buttons:btn,checks:chk,recent:rec.slice(-20).reverse(),updated:"sample data"};
+}
+
+async function load(){
+  $("msg").innerHTML=DEMO?'<div class="demo">Showing <b>sample data</b>. Follow SETUP-TRACKING.md to connect your Google Sheet and see your real numbers.</div>':"";
+  if(DEMO){data=demo(days);render();return}
+  $("upd").textContent="Loading…";
+  try{
+    const r=await fetch(EP+"?days="+days+"&key="+encodeURIComponent(store.get()));
+    const j=await r.json();
+    if(j.error){store.clear();gate("That key didn't work. Try again.");return}
+    data=j;render();
+  }catch(e){$("msg").innerHTML='<div class="err">Couldn\'t reach your Google Sheet. Check your internet connection and the URL in config.js.</div>'}
+}
+
+function bars(el,obj,fmt){
+  const e=Object.entries(obj).filter(x=>fmt(x[1])>0).sort((a,b)=>fmt(b[1])-fmt(a[1])).slice(0,7);
+  if(!e.length){$(el).innerHTML='<p class="empty">No data yet.</p>';return}
+  const mx=fmt(e[0][1]);
+  $(el).innerHTML=e.map(([k,v])=>`<div class="row"><span class="nm">${esc(k||"unknown")}</span><b>${N(fmt(v))}</b><div class="tr"><i style="width:${fmt(v)/mx*100}%"></i></div></div>`).join("");
+}
+
+function render(){
+  const D=data.days,sum=f=>D.reduce((t,d)=>t+d[f],0);
+  const half=Math.floor(D.length/2),prev=D.slice(0,half),cur=D.slice(half);
+  const ch=f=>{const a=prev.reduce((t,d)=>t+d[f],0),b=cur.reduce((t,d)=>t+d[f],0);if(!a)return "";const p=Math.round((b-a)/a*100);return `<small class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p)}% vs earlier half</small>`};
+  const vis=sum("visitors"),wa=sum("wa");
+  $("title").textContent=`${N(wa)} leads in the last ${days} days`;
+  $("upd").textContent="Updated "+data.updated+(DEMO?"":" · refreshes every 5 minutes");
+  $("kpis").innerHTML=[["Visitors",vis,"visitors"],["Page views",sum("views"),"views"],["Checks finished",sum("done"),"done"],["Leads",wa,"wa"]].map(([l,v,f],i)=>`<div class="card k ${f==="wa"?"lead":""}"><span>${l}</span><b>${N(v)}</b>${ch(f)}</div>`).join("")
+    +`<div class="card k"><span>Lead rate</span><b>${vis?(wa/vis*100).toFixed(1):"0.0"}%</b><small style="color:var(--mut)">leads ÷ visitors</small></div>`;
+  bars("src",data.sources||{},v=>v.wa);
+  bars("btn",data.buttons||{},v=>v);
+  bars("chk",data.checks||{},v=>v.d);
+  $("tbl").innerHTML=[...D].reverse().map(d=>`<tr><td>${esc(d.date)}</td><td>${N(d.visitors)}</td><td>${N(d.views)}</td><td>${N(d.done)}</td><td class="l">${N(d.wa)}</td><td>${d.visitors?(d.wa/d.visitors*100).toFixed(1):"0.0"}%</td></tr>`).join("");
+  const R=data.recent||[];
+  $("rec").innerHTML=R.length?R.slice(0,15).map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:left">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join(""):'<tr><td colspan="3" class="empty">No leads yet.</td></tr>';
+  draw();
+}
+
+function draw(){
+  if(!data)return;
+  const s=$("chart"),W=s.clientWidth,H=s.clientHeight,D=data.days;if(!W)return;
+  const L=34,R=8,T=12,B=26,iw=W-L-R,ih=H-T-B,mx=Math.max(4,...D.map(d=>d.visitors)),top=Math.ceil(mx/5)*5;
+  const bw=iw/D.length,y=v=>T+ih-(v/top)*ih;
+  let g="";
+  for(let i=0;i<=4;i++){const v=top*i/4,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(217,181,107,.1)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" fill="#a9b8b3" font-size="11">${Math.round(v)}</text>`}
+  const step=Math.ceil(D.length/(W<520?5:10));
+  D.forEach((d,i)=>{const x=L+i*bw,h=ih-(y(d.visitors)-T);
+    g+=`<rect x="${x+bw*.15}" y="${y(d.visitors)}" width="${Math.max(1,bw*.7)}" height="${Math.max(0,h)}" rx="${Math.min(3,bw*.2)}" fill="rgba(79,214,187,.45)"><title>${esc(d.date)}: ${d.visitors} visitors, ${d.wa} leads</title></rect>`;
+    if(i%step===0)g+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" fill="#a9b8b3" font-size="11">${esc(d.date.slice(5))}</text>`});
+  const pts=D.map((d,i)=>[L+i*bw+bw/2,y(d.wa)]);
+  g+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#f3dca4" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(D.length<=31)pts.forEach((p,i)=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#f3dca4"><title>${esc(D[i].date)}: ${D[i].wa} leads</title></circle>`});
+  s.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe($("fig"));
+
+function gate(m){$("dash").hidden=true;$("gate").hidden=false;if(m)$("gate").querySelector(".sub").textContent=m;$("key").focus()}
+function show(){$("gate").hidden=true;$("dash").hidden=false;load()}
+$("gf").addEventListener("submit",e=>{e.preventDefault();const k=$("key").value.trim();if(!k)return;store.set(k);show()});
+$("range").querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{days=+b.dataset.d;$("range").querySelectorAll("[data-d]").forEach(x=>x.setAttribute("aria-pressed",x===b));load()}));
+$("refresh").addEventListener("click",load);
+$("out").addEventListener("click",()=>{store.clear();if(DEMO){load()}else gate("Logged out.")});
+$("csv").addEventListener("click",()=>{if(!data)return;const t="date,visitors,views,checks_done,leads\n"+data.days.map(d=>[d.date,d.visitors,d.views,d.done,d.wa].join(",")).join("\n");
+  navigator.clipboard.writeText(t).then(()=>{$("csv").textContent="Copied!";setTimeout(()=>$("csv").textContent="Copy as CSV",1500)}).catch(()=>{$("csv").textContent="Copy failed"})});
+setInterval(()=>{if(!$("dash").hidden&&!DEMO)load()},300000);
+if(DEMO||store.get())show();else gate();
+}
+</script>
+</body>
+</html>
